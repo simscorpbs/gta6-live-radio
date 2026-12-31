@@ -129,6 +129,22 @@ class ZeroApiProvider:
             except (ValueError, TypeError):
                 pass
         if event is None:
+            m_sol = re.search(
+                r'\b(playing|paused|stopped)\s+spotify:track:([A-Za-z0-9]{22})\s+"([^"]+)"\s+by\s+"([^"]+)"'
+                r'(?:\s+\[(\d+):(\d+)\s*/\s*(\d+):(\d+)\])?',
+                raw, flags=re.IGNORECASE,
+            )
+            if m_sol:
+                event = {
+                    "player_event": m_sol.group(1).lower(),
+                    "track_id": m_sol.group(2),
+                    "title": m_sol.group(3),
+                    "artist": m_sol.group(4),
+                }
+                if m_sol.group(5) is not None:
+                    event["position_ms"] = (int(m_sol.group(5)) * 60 + int(m_sol.group(6))) * 1000
+                    event["duration_ms"] = (int(m_sol.group(7)) * 60 + int(m_sol.group(8))) * 1000
+        if event is None:
             uri = re.search(r"spotify:track:([A-Za-z0-9]{22})", raw)
             # Split key/value fields without treating arbitrary diagnostic lines as events.
             fields = re.findall(

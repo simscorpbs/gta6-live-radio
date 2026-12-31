@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 GTA VI Spotify Radio Bridge (PS5 Pro / OpenLeonida Web Remote)
-Runs with ffmpeg and an optional Spotify Connect renderer.
+Runs 24/7 on vps-escritorio alongside librespot + ffmpeg (44.1 kHz -> 48 kHz S16LE stereo).
 Serves:
   - Port 8790: PS5 raw 48kHz PCM stream (/ps5/pcm), compact metadata (/ps5/meta),
                radio events (/ps5/event), and Spotify Web API proxy (/api/*).
@@ -34,20 +34,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from br_radios import BY_ID as BR_BY_ID, STATIONS as BR_STATIONS, LOGO_DIR as BR_LOGO_DIR, FMState
 
-APP_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = Path(os.environ.get("GTA6_DATA_DIR", APP_ROOT / "data"))
-ENV_PATH = DATA_DIR / ".env"
-STATE_DIR = DATA_DIR / "state"
+ENV_PATH = Path("/opt/gta6-spotify-radio/.env")
+STATE_DIR = Path("/var/lib/gta6-spotify")
 OAUTH_PATH = STATE_DIR / "oauth.json"
 PINNED_PATH = STATE_DIR / "pinned.json"
 CACHE_DIR = STATE_DIR / "cache"
-LIBRESPOT_BIN = APP_ROOT / "bin" / "librespot"
-SOLOIST_BIN = APP_ROOT / "bin" / "soloist"
+LIBRESPOT_BIN = Path("/opt/gta6-spotify-radio/librespot")
+SOLOIST_BIN = Path("/opt/gta6-spotify-radio/soloist/soloist")
 SOLOIST_DATA = STATE_DIR / "soloist-data"
 SOLOIST_CACHE = STATE_DIR / "soloist-cache"
 SOLOIST_KEY_FILE = STATE_DIR / "soloist-api-key.txt"
-BC7_ICON_BIN = APP_ROOT / "bin" / "bc7_icon"
-ON_EVENT_SH = APP_ROOT / "bridge" / "on_event.sh"
+BC7_ICON_BIN = Path("/opt/gta6-spotify-radio/bc7_icon")
+ON_EVENT_SH = Path("/opt/gta6-spotify-radio/on_event.sh")
 BRIDGE_START_TIME = time.monotonic()
 COVER_CACHE = LruBytesCache()
 
@@ -567,9 +565,9 @@ class AudioEngine:
                 txt = raw.decode("utf-8", errors="replace").strip()
                 if txt:
                     log(f"[{prefix}] {txt}")
-                    if prefix == "soloist" and zero_api_mode():
+                    if prefix == "soloist":
                         state = ZERO_API.update_soloist_log(txt)
-                        if state:
+                        if state and state.get("track_id"):
                             STATE.apply_zero_event(state)
 
         threading.Thread(target=drain_err, args=(lsp.stdout, "soloist"), daemon=True).start()
@@ -629,6 +627,8 @@ class RadioState:
         self.auto_paused = False
         self.seq = 1
         self.last_poll = 0.0
+        self.last_devices_poll = 0.0
+        self.rate_limit_until = 0.0
         self.playlists_cache = []
         self.playlists_ts = 0.0
         threading.Thread(target=self._poll_loop, daemon=True).start()
@@ -641,23 +641,36 @@ class RadioState:
             return
         if not self.oauth.is_authed():
             return
-        # 1) Find our GTA VI Radio device ID
-        devs, st, _ = self.oauth.api("GET", "/me/player/devices")
-        if st == 200 and devs:
-            found_id = ""
-            found_active = False
-            for d in devs.get("devices", []):
-                if d.get("name", "").lower() == DEVICE_NAME.lower():
-                    found_id = d.get("id", "")
-                    found_active = bool(d.get("is_active"))
-                    break
-            with self.lock:
-                if found_id:
-                    self.device_id = found_id
-                self.device_active = found_active
+        now = time.time()
+        if now < self.rate_limit_until:
+            return
+        # 1) Find our GTA VI Radio device ID (at most once every 120s, or when unknown)
+        if not self.device_id or (now - self.last_devices_poll) >= 120.0:
+            devs, st, _ = self.oauth.api("GET", "/me/player/devices")
+            self.last_devices_poll = now
+            if st == 429:
+                self.rate_limit_until = now + 180.0
+                log("Spotify Web API 429 rate-limited; backing off 180s (using Soloist+oEmbed metadata)")
+                return
+            if st == 200 and devs:
+                found_id = ""
+                found_active = False
+                for d in devs.get("devices", []):
+                    if d.get("name", "").lower() == DEVICE_NAME.lower():
+                        found_id = d.get("id", "")
+                        found_active = bool(d.get("is_active"))
+                        break
+                with self.lock:
+                    if found_id:
+                        self.device_id = found_id
+                    self.device_active = found_active
 
         # 2) Current playback state
         pb, st2, _ = self.oauth.api("GET", "/me/player")
+        if st2 == 429:
+            self.rate_limit_until = time.time() + 180.0
+            log("Spotify Web API 429 on /me/player; backing off 180s (using Soloist+oEmbed metadata)")
+            return
         if st2 == 200 and pb:
             item = pb.get("item") or {}
             title = item.get("name", "")
@@ -704,8 +717,9 @@ class RadioState:
             except Exception as e:
                 log(f"Poll error: {e}")
             with self.lock:
-                fast = self.playing or self.ps5_tuned or self.audio.subscriber_count() > 0
-            time.sleep(2.5 if fast else 10.0)
+                fast = self.ps5_tuned or self.audio.subscriber_count() > 0
+            # Soloist stdout + oEmbed already deliver instant track/artist/cover; keep Web API poll gentle to avoid 429!
+            time.sleep(30.0 if fast else 60.0)
 
     def ensure_device(self, play_on_transfer: bool = False) -> str:
         with self.lock:
@@ -1141,7 +1155,7 @@ AUDIO = AudioEngine(OAUTH, BEAT)
 STATE = RadioState(OAUTH, AUDIO, BEAT, COVER_ENC)
 FM = FMState(BeatTracker, log)
 PHONE_UI = SpotifyPhoneUI(STATE)
-SLOTS = SlotsStore(DATA_DIR / "stations.json")
+SLOTS = SlotsStore()
 HEALTH_MONITOR = RadioHealthMonitor(lambda: SLOTS.snapshot()["slots"])
 
 def sync_stations():
