@@ -1432,6 +1432,15 @@ class BridgeHandler(BaseHTTPRequestHandler):
             })
             return
 
+        if p == "/api/radio/presets":
+            presets_path = Path(__file__).resolve().parent / "presets_catalog.json"
+            try:
+                cat = json.loads(presets_path.read_text(encoding="utf-8"))
+                self._send_json({"ok": True, "schema_version": cat.get("schema_version", 1), "presets": cat.get("presets", [])})
+            except Exception as exc:
+                self._send_json({"ok": False, "presets": [], "error": str(exc)}, 500)
+            return
+
         if p == "/api/radio/config":
             data = SLOTS.snapshot()
             for slot in data["slots"]:

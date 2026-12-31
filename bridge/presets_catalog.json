@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "description": "Curated catalog of live-tested free internet radio stations (Brazil + Global) ready to assign to any of the 8 GTA VI Live Radio wheel slots.",
+  "presets": [
+    {
+      "id": "radiox_uk",
+      "name": "Radio X UK",
+      "country": "UK",
+      "city": "London",
+      "freq": "104.9 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Indie / Alt-Rock",
+      "brand_color": "#2BB64A",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "http://media-the.musicradio.com/RadioXUK",
+        "https://media-ssl.musicradio.com/RadioXUKMP3"
+      ]
+    },
+    {
+      "id": "radiox_90s",
+      "name": "Radio X 90s",
+      "country": "UK",
+      "city": "London",
+      "freq": "DAB",
+      "category": "Indie / Alt-Rock",
+      "genre": "90s Indie / Britpop",
+      "brand_color": "#2BB64A",
+      "accent_color": "#181818",
+      "stream_urls": [
+        "http://media-ice.musicradio.com/RadioX90sMP3"
+      ]
+    },
+    {
+      "id": "triple_j",
+      "name": "Triple J",
+      "country": "AU",
+      "city": "Sydney",
+      "freq": "105.7 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Modern Indie / Alt",
+      "brand_color": "#E61E2A",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "http://abc.streamguys1.com/live/triplejnsw/icecast.audio"
+      ]
+    },
+    {
+      "id": "indie88",
+      "name": "Indie88",
+      "country": "CA",
+      "city": "Toronto",
+      "freq": "88.1 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Indie / Alt-Pop",
+      "brand_color": "#FF5500",
+      "accent_color": "#121212",
+      "stream_urls": [
+        "https://localradio.streamb.live/SB00348"
+      ]
+    },
+    {
+      "id": "kexp_seattle",
+      "name": "KEXP 90.3",
+      "country": "US",
+      "city": "Seattle",
+      "freq": "90.3 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Indie / Eclectic Alt",
+      "brand_color": "#F5A623",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://kexp.streamguys1.com/kexp160.aac"
+      ]
+    },
+    {
+      "id": "fluxfm_de",
+      "name": "FluxFM Berlin",
+      "country": "DE",
+      "city": "Berlin",
+      "freq": "100.6 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Indie / Alternative",
+      "brand_color": "#FF3B30",
+      "accent_color": "#121212",
+      "stream_urls": [
+        "http://streams.fluxfm.de/live/mp3-320/audio/"
+      ]
+    },
+    {
+      "id": "mundolivre_br",
+      "name": "Mundo Livre FM",
+      "country": "BR",
+      "city": "PR",
+      "freq": "102.5 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Indie / Rock BR",
+      "brand_color": "#FFD400",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/MUNDOLIVRE_MGAAAC.aac"
+      ]
+    },
+    {
+      "id": "atlantida_br",
+      "name": "Atlântida FM",
+      "country": "BR",
+      "city": "SC/RS",
+      "freq": "100.9 FM",
+      "category": "Indie / Alt-Rock",
+      "genre": "Pop / Rock / Indie",
+      "brand_color": "#111111",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_FLO.mp3",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_BLU.mp3"
+      ]
+    },
+    {
+      "id": "nightride_chillsynth",
+      "name": "Nightride Chillsynth",
+      "country": "INTL",
+      "city": "24/7",
+      "freq": "320K",
+      "category": "Synthwave / Vaporwave",
+      "genre": "Blade Runner / Chillsynth",
+      "brand_color": "#FF2E7E",
+      "accent_color": "#100A1C",
+      "stream_urls": [
+        "https://stream.nightride.fm/chillsynth.mp3",
+        "https://stream.nightride.fm/nightride.mp3"
+      ]
+    },
+    {
+      "id": "nightride_main",
+      "name": "Nightride FM",
+      "country": "INTL",
+      "city": "24/7",
+      "freq": "320K",
+      "category": "Synthwave / Vaporwave",
+      "genre": "Synthwave / Outrun",
+      "brand_color": "#FF2E7E",
+      "accent_color": "#0D0618",
+      "stream_urls": [
+        "https://stream.nightride.fm/nightride.mp3",
+        "https://stream.nightride.fm/chillsynth.mp3"
+      ]
+    },
+    {
+      "id": "nightride_datawave",
+      "name": "Nightride Datawave",
+      "country": "INTL",
+      "city": "24/7",
+      "freq": "320K",
+      "category": "Synthwave / Vaporwave",
+      "genre": "Retrowave / Analog",
+      "brand_color": "#00E5FF",
+      "accent_color": "#100A1C",
+      "stream_urls": [
+        "https://stream.nightride.fm/datawave.mp3"
+      ]
+    },
+    {
+      "id": "nightride_darksynth",
+      "name": "Nightride Darksynth",
+      "country": "INTL",
+      "city": "24/7",
+      "freq": "320K",
+      "category": "Synthwave / Vaporwave",
+      "genre": "Cyberpunk / Darksynth",
+      "brand_color": "#D90429",
+      "accent_color": "#0B0812",
+      "stream_urls": [
+        "https://stream.nightride.fm/darksynth.mp3"
+      ]
+    },
+    {
+      "id": "nightwave_plaza",
+      "name": "Nightwave Plaza",
+      "country": "INTL",
+      "city": "24/7",
+      "freq": "WEB",
+      "category": "Synthwave / Vaporwave",
+      "genre": "Vaporwave / Future Funk",
+      "brand_color": "#008080",
+      "accent_color": "#FF77E9",
+      "stream_urls": [
+        "https://radio.plaza.one/mp3",
+        "https://radio.plaza.one/ogg"
+      ]
+    },
+    {
+      "id": "caprice_chillwave",
+      "name": "Chillwave / Hypnagogic",
+      "country": "INTL",
+      "city": "24/7",
+      "freq": "320K",
+      "category": "Synthwave / Vaporwave",
+      "genre": "Dreamwave / Ambient",
+      "brand_color": "#7B61FF",
+      "accent_color": "#121024",
+      "stream_urls": [
+        "http://79.111.119.111:8000/chillwave"
+      ]
+    },
+    {
+      "id": "ibiza1_afrohouse",
+      "name": "Ibiza 1 Afrohouse",
+      "country": "ES",
+      "city": "Ibiza",
+      "freq": "IBZ",
+      "category": "Eletrônica / House",
+      "genre": "Afro / Melodic House",
+      "brand_color": "#FF7A00",
+      "accent_color": "#0A0A0A",
+      "stream_urls": [
+        "https://stream.rcs.revma.com/tvnwxb275ecwv",
+        "https://radiofg.impek.com/fgd.mp3"
+      ]
+    },
+    {
+      "id": "radiofg_deep",
+      "name": "Radio FG Deep Dance",
+      "country": "FR",
+      "city": "Paris",
+      "freq": "98.2 FM",
+      "category": "Eletrônica / House",
+      "genre": "Deep / UK / Melodic House",
+      "brand_color": "#E5007D",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://radiofg.impek.com/fgd.mp3",
+        "http://radiofg.impek.com/fg"
+      ]
+    },
+    {
+      "id": "1fm_deephouse",
+      "name": "1.FM Deep House",
+      "country": "CH",
+      "city": "Zurich",
+      "freq": "256K",
+      "category": "Eletrônica / House",
+      "genre": "Deep / Melodic House",
+      "brand_color": "#00B4D8",
+      "accent_color": "#0D1B2A",
+      "stream_urls": [
+        "http://strm112.1.fm/deephouse_mobile_mp3"
+      ]
+    },
+    {
+      "id": "ibiza_sonica_club",
+      "name": "Ibiza Sonica Club",
+      "country": "ES",
+      "city": "Ibiza",
+      "freq": "95.2 FM",
+      "category": "Eletrônica / House",
+      "genre": "Club / Tech / House",
+      "brand_color": "#FF4500",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://ibizasonica.streaming-pro.com:8011/sonicaclub",
+        "https://ibizasonica.streaming-pro.com:8000/ibizasonica"
+      ]
+    },
+    {
+      "id": "sunshine_afrohouse",
+      "name": "Sunshine Live Afro House",
+      "country": "DE",
+      "city": "Berlin",
+      "freq": "DAB",
+      "category": "Eletrônica / House",
+      "genre": "Afro House / Melodic",
+      "brand_color": "#FFB703",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://sunsl.streamabc.net/sunsl-sslafrohouse-aacplus-64-6818223"
+      ]
+    },
+    {
+      "id": "energia97_br",
+      "name": "Energia 97 FM",
+      "country": "BR",
+      "city": "SP",
+      "freq": "97.7 FM",
+      "category": "Eletrônica / House",
+      "genre": "Dance / Eletrônica BR",
+      "brand_color": "#FFCC00",
+      "accent_color": "#101010",
+      "stream_urls": [
+        "https://26683.live.streamtheworld.com/ENERGIA_97_FM.mp3?dist=site"
+      ]
+    },
+    {
+      "id": "hunter_tropical",
+      "name": "Hunter.FM Tropical",
+      "country": "BR",
+      "city": "BR",
+      "freq": "WEB",
+      "category": "Eletrônica / House",
+      "genre": "Tropical / Deep House",
+      "brand_color": "#00C896",
+      "accent_color": "#0D1F1A",
+      "stream_urls": [
+        "https://live.hunter.fm/tropical_high"
+      ]
+    },
+    {
+      "id": "radiorock89_br",
+      "name": "89 FM A Rádio Rock",
+      "country": "BR",
+      "city": "SP",
+      "freq": "89.1 FM",
+      "category": "Rock",
+      "genre": "Rock / Alt",
+      "brand_color": "#111111",
+      "accent_color": "#FF3B30",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FMAAC.aac"
+      ]
+    },
+    {
+      "id": "kissfm_sp",
+      "name": "Kiss FM 92.5",
+      "country": "BR",
+      "city": "SP",
+      "freq": "92.5 FM",
+      "category": "Rock",
+      "genre": "Classic / Hard Rock",
+      "brand_color": "#D90429",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFM_ADP.aac"
+      ]
+    },
+    {
+      "id": "radiocidade_rj",
+      "name": "Rádio Cidade RJ",
+      "country": "BR",
+      "city": "RJ",
+      "freq": "102.9 FM",
+      "category": "Rock",
+      "genre": "Rock BR / Internacional",
+      "brand_color": "#E63946",
+      "accent_color": "#1D1D1F",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOCIDADEAAC.aac"
+      ]
+    },
+    {
+      "id": "bestofrock_alt",
+      "name": "Best Of Rock.FM Alt",
+      "country": "DE",
+      "city": "DE",
+      "freq": "256K",
+      "category": "Rock",
+      "genre": "Alternative Rock",
+      "brand_color": "#E63946",
+      "accent_color": "#141414",
+      "stream_urls": [
+        "https://bestofrockfm.stream.vip/altrock/mp3-256/bestofrock.fm/"
+      ]
+    },
+    {
+      "id": "lideranca_ce",
+      "name": "Liderança FM 89.9",
+      "country": "BR",
+      "city": "Fortaleza",
+      "freq": "89.9 FM",
+      "category": "Forró / Nordeste",
+      "genre": "Forró / Hits CE",
+      "brand_color": "#FF8400",
+      "accent_color": "#D91E18",
+      "stream_urls": [
+        "https://webradio.amsolution.com.br/radio/8320/lideranca",
+        "http://str.7br.com.br:8060/stream"
+      ]
+    },
+    {
+      "id": "somzoom_ce",
+      "name": "Rede SomZoom Sat",
+      "country": "BR",
+      "city": "CE",
+      "freq": "104.3 FM",
+      "category": "Forró / Nordeste",
+      "genre": "Forró Raiz / Atual",
+      "brand_color": "#F59E0B",
+      "accent_color": "#1F2937",
+      "stream_urls": [
+        "http://str.7br.com.br:8060/stream"
+      ]
+    },
+    {
+      "id": "piseiro_fm",
+      "name": "Piseiro FM",
+      "country": "BR",
+      "city": "BR",
+      "freq": "WEB",
+      "category": "Forró / Nordeste",
+      "genre": "Piseiro / Vaquejada",
+      "brand_color": "#F97316",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://stm23.xcast.com.br/hls/11472/live.m3u8"
+      ]
+    },
+    {
+      "id": "bbc_radio1",
+      "name": "BBC Radio 1",
+      "country": "UK",
+      "city": "London",
+      "freq": "97-99 FM",
+      "category": "Pop Atual / Hits",
+      "genre": "Pop / Alt-Pop / UK",
+      "brand_color": "#111111",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "http://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio%3d128000.norewind.m3u8",
+        "https://media-ssl.musicradio.com/CapitalMP3"
+      ]
+    },
+    {
+      "id": "capital_fm_uk",
+      "name": "Capital FM London",
+      "country": "UK",
+      "city": "London",
+      "freq": "95.8 FM",
+      "category": "Pop Atual / Hits",
+      "genre": "Top 40 / Pop Hits",
+      "brand_color": "#0066FF",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://media-ssl.musicradio.com/CapitalMP3"
+      ]
+    },
+    {
+      "id": "mixfm_sp",
+      "name": "Mix FM",
+      "country": "BR",
+      "city": "SP",
+      "freq": "106.3 FM",
+      "category": "Pop Atual / Hits",
+      "genre": "Pop / Jovem BR",
+      "brand_color": "#E6007E",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac"
+      ]
+    },
+    {
+      "id": "metropolitana_sp",
+      "name": "Metropolitana FM",
+      "country": "BR",
+      "city": "SP",
+      "freq": "98.5 FM",
+      "category": "Pop Atual / Hits",
+      "genre": "Pop / Hits / Funk",
+      "brand_color": "#F3C512",
+      "accent_color": "#151515",
+      "stream_urls": [
+        "https://ice.fabricahost.com.br/metropolitana985sp"
+      ]
+    },
+    {
+      "id": "jovempan_sp",
+      "name": "Jovem Pan FM",
+      "country": "BR",
+      "city": "SP",
+      "freq": "100.9 FM",
+      "category": "Pop Atual / Hits",
+      "genre": "Pop / Dance / Hits",
+      "brand_color": "#E30613",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://r13.ciclano.io:15035/stream"
+      ]
+    },
+    {
+      "id": "beatsfm_trap",
+      "name": "Beats FM Rap & Trap",
+      "country": "BR",
+      "city": "BR",
+      "freq": "320K",
+      "category": "Trap / Hip-Hop",
+      "genre": "Rap / Trap Nacional",
+      "brand_color": "#D4F22B",
+      "accent_color": "#2C2C32",
+      "stream_urls": [
+        "https://stm30.xcast.com.br:11964/stream",
+        "https://media-ssl.musicradio.com/CapitalXTRANationalMP3"
+      ]
+    },
+    {
+      "id": "capital_xtra_uk",
+      "name": "Capital XTRA UK",
+      "country": "UK",
+      "city": "London",
+      "freq": "96.9 FM",
+      "category": "Trap / Hip-Hop",
+      "genre": "Hip-Hop / Trap / R&B",
+      "brand_color": "#00D084",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://media-ssl.musicradio.com/CapitalXTRANationalMP3"
+      ]
+    },
+    {
+      "id": "bbc_1xtra",
+      "name": "BBC Radio 1Xtra",
+      "country": "UK",
+      "city": "London",
+      "freq": "DAB",
+      "category": "Trap / Hip-Hop",
+      "genre": "Hip-Hop / Trap / UK Rap",
+      "brand_color": "#111111",
+      "accent_color": "#FACC15",
+      "stream_urls": [
+        "http://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio%3d128000.norewind.m3u8"
+      ]
+    },
+    {
+      "id": "ilove_us_rap",
+      "name": "iLoveRadio US Rap",
+      "country": "US",
+      "city": "US/DE",
+      "freq": "192K",
+      "category": "Trap / Hip-Hop",
+      "genre": "US Trap / Hip-Hop",
+      "brand_color": "#FF2A55",
+      "accent_color": "#111111",
+      "stream_urls": [
+        "https://play.ilovemusic.de/ilm_iloveusonlyrapradio/"
+      ]
+    },
+    {
+      "id": "traphouse_us",
+      "name": "Trap House Radio",
+      "country": "US",
+      "city": "US",
+      "freq": "192K",
+      "category": "Trap / Hip-Hop",
+      "genre": "Trap 24/7",
+      "brand_color": "#9333EA",
+      "accent_color": "#0F0F14",
+      "stream_urls": [
+        "https://myhoststream.com/listen/trap_house_radio/radio.mp3"
+      ]
+    },
+    {
+      "id": "alphafm_sp",
+      "name": "Alpha FM",
+      "country": "BR",
+      "city": "SP",
+      "freq": "101.7 FM",
+      "category": "Adulto / MPB / Flashback",
+      "genre": "Adult Contemporary",
+      "brand_color": "#0055A4",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALPHAFMAAC.aac"
+      ]
+    },
+    {
+      "id": "antena1_sp",
+      "name": "Antena 1",
+      "country": "BR",
+      "city": "SP",
+      "freq": "94.7 FM",
+      "category": "Adulto / MPB / Flashback",
+      "genre": "Flashback / Soft Pop",
+      "brand_color": "#1E3A8A",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://antenaone.crossradio.com.br/stream/1;"
+      ]
+    }
+  ]
+}
