@@ -1,0 +1,10 @@
+services:
+  radio:
+    build: .
+    ports:
+      - "8790:8790"
+    volumes:
+      - ./data:/app/data
+      # Optional Spotify Connect renderer: place your authorized binary in ./bin/soloist.
+      - ./bin:/app/bin:ro
+    restart: unless-stopped

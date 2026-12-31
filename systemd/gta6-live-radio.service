@@ -1,0 +1,16 @@
+[Unit]
+Description=GTA VI Live Radio bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/gta6-live-radio
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/gta6-live-radio/.venv/bin/python /opt/gta6-live-radio/bridge/bridge.py
+Restart=on-failure
+RestartSec=3
+RuntimeDirectory=gta6-pulse
+
+[Install]
+WantedBy=multi-user.target

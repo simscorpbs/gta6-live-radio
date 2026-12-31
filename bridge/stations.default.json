@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "settings": {
+    "default_car_station": "spotify",
+    "normalize_enabled": true,
+    "normalize_target_db": -14.0
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "enabled": true,
+      "id": "metropolitana",
+      "name": "Metropolitana FM",
+      "freq": "98.5 FM",
+      "city": "SP",
+      "genre": "Pop / Hits / Funk",
+      "brand_color": "#F3C512",
+      "accent_color": "#151515",
+      "stream_urls": [
+        "https://ice.fabricahost.com.br/metropolitana985sp",
+        "http://ice.fabricahost.com.br/metropolitana985sp"
+      ]
+    },
+    {
+      "slot": 2,
+      "enabled": true,
+      "id": "jovempan",
+      "name": "Jovem Pan FM",
+      "freq": "100.9 FM",
+      "city": "SP",
+      "genre": "Hits / Pop / Entretenimento",
+      "brand_color": "#E62D36",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://stream.zeno.fm/c45wbq2us3buv",
+        "http://stream.zeno.fm/c45wbq2us3buv"
+      ]
+    },
+    {
+      "slot": 3,
+      "enabled": true,
+      "id": "alphafm",
+      "name": "Alpha FM",
+      "freq": "101.7 FM",
+      "city": "SP",
+      "genre": "Adulto Contemporâneo",
+      "brand_color": "#204D99",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALPHAFM_ADP.aac",
+        "https://26563.live.streamtheworld.com/RADIO_ALPHAFM_ADP.aac"
+      ]
+    },
+    {
+      "slot": 4,
+      "enabled": true,
+      "id": "radiorock89",
+      "name": "89 FM Rádio Rock",
+      "freq": "89.1 FM",
+      "city": "SP",
+      "genre": "Rock clássico / atual",
+      "brand_color": "#D6222F",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP_SC"
+      ]
+    },
+    {
+      "slot": 5,
+      "enabled": true,
+      "id": "mixfm",
+      "name": "Mix FM",
+      "freq": "106.3 FM",
+      "city": "SP",
+      "genre": "Pop / Eletrônica / Hits",
+      "brand_color": "#E72D43",
+      "accent_color": "#FFDF33",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC"
+      ]
+    },
+    {
+      "slot": 6,
+      "enabled": true,
+      "id": "antena1",
+      "name": "Antena 1",
+      "freq": "94.7 FM",
+      "city": "SP",
+      "genre": "Internacional clássico / atual",
+      "brand_color": "#254782",
+      "accent_color": "#E53632",
+      "stream_urls": [
+        "https://hd-antena1.crossradio.com.br/stream/2;",
+        "https://antenaone.crossradio.com.br/antena-1.mp3"
+      ]
+    },
+    {
+      "slot": 7,
+      "enabled": true,
+      "id": "bandfm",
+      "name": "Band FM",
+      "freq": "96.1 FM",
+      "city": "SP",
+      "genre": "Sertanejo / Pagode / Pop",
+      "brand_color": "#E5322D",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_SPAAC.aac",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_SPAAC"
+      ]
+    },
+    {
+      "slot": 8,
+      "enabled": true,
+      "id": "fmodia",
+      "name": "FM O Dia",
+      "freq": "100.5 FM",
+      "city": "RJ",
+      "genre": "Funk / Pagode / Axé",
+      "brand_color": "#1597D4",
+      "accent_color": "#FFFFFF",
+      "stream_urls": [
+        "https://streaming.livespanel.com:20000/live",
+        "http://streaming.livespanel.com:20000/live"
+      ]
+    }
+  ]
+}
