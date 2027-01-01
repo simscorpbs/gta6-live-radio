@@ -10,6 +10,7 @@ Serves:
 
 import array
 import base64
+from collections import OrderedDict
 import json
 import math
 import os
@@ -32,7 +33,7 @@ except ImportError:
     PcmNormalizer = None
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from br_radios import BY_ID as BR_BY_ID, STATIONS as BR_STATIONS, LOGO_DIR as BR_LOGO_DIR, FMState
+from br_radios import BY_ID as BR_BY_ID, STATIONS as BR_STATIONS, LOGO_DIR as BR_LOGO_DIR, FMState, FMPrewarmer
 
 ENV_PATH = Path("/opt/gta6-spotify-radio/.env")
 STATE_DIR = Path("/var/lib/gta6-spotify")
@@ -1154,9 +1155,15 @@ COVER_ENC = CoverEncoder()
 AUDIO = AudioEngine(OAUTH, BEAT)
 STATE = RadioState(OAUTH, AUDIO, BEAT, COVER_ENC)
 FM = FMState(BeatTracker, log)
+PREWARMER = FMPrewarmer()
 PHONE_UI = SpotifyPhoneUI(STATE)
 SLOTS = SlotsStore()
 HEALTH_MONITOR = RadioHealthMonitor(lambda: SLOTS.snapshot()["slots"])
+
+def normalization_target():
+    data = SLOTS.snapshot()
+    value = data['settings'].get('normalize_target_db', -16.0)
+    return -16.0 if data['version'] == 1 and value == -14.0 else value
 
 def sync_stations():
     from br_radios import STATIONS, BY_ID
@@ -1172,8 +1179,82 @@ def sync_stations():
         pass
     else:
         reload_stations(stations)
+    PREWARMER.target_db = normalization_target()
+    PREWARMER.reload_stations(stations)
 
 sync_stations()
+
+_SEARCH_CACHE = OrderedDict()
+_SEARCH_LOCK = threading.Lock()
+
+
+def radio_search(query, country='', tag='', limit=25):
+    query = str(query).strip()[:100]
+    country = str(country).strip()[:2].upper()
+    tag = str(tag).strip()[:50]
+    limit = max(1, min(100, int(limit)))
+    key = (query, country, tag, limit)
+    now = time.monotonic()
+    with _SEARCH_LOCK:
+        cached = _SEARCH_CACHE.get(key)
+        if cached and now - cached[0] < 300:
+            _SEARCH_CACHE.move_to_end(key)
+            return cached[1]
+    q_params = {'limit': limit, 'hidebroken': 'true', 'order': 'clickcount', 'reverse': 'true'}
+    if query:
+        q_params['name'] = query
+    if country:
+        q_params['countrycode'] = country
+    if tag:
+        q_params['tag'] = tag
+    params = urllib.parse.urlencode(q_params)
+    last_error = None
+    for server in ('de1', 'fi1'):
+        url = f'https://{server}.api.radio-browser.info/json/stations/search?{params}'
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'GTA6LiveRadio/2.0'})
+            with urllib.request.urlopen(req, timeout=6) as response:
+                stations = json.load(response)
+            results = []
+            for station in stations:
+                if station.get('lastcheckok') not in (1, '1', True):
+                    continue
+                try:
+                    stream_url = validate_url(station.get('url_resolved', ''))
+                except ValueError:
+                    continue
+                results.append({
+                    'name': station.get('name') or '', 'url': stream_url,
+                    'country': station.get('country') or '',
+                    'countrycode': station.get('countrycode') or '',
+                    'tags': station.get('tags') or '', 'bitrate': station.get('bitrate') or 0,
+                    'codec': station.get('codec') or '', 'favicon': station.get('favicon') or '',
+                    'votes': station.get('votes') or 0,
+                })
+            result = {'ok': True, 'results': results[:limit]}
+            with _SEARCH_LOCK:
+                _SEARCH_CACHE[key] = (now, result)
+                _SEARCH_CACHE.move_to_end(key)
+                while len(_SEARCH_CACHE) > 64:
+                    _SEARCH_CACHE.popitem(last=False)
+            return result
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            last_error = exc
+    raise ValueError(f'Radio search unavailable: {last_error}')
+
+
+def fetch_favicon(url):
+    url = validate_url(url)
+    class SafeRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, request, fp, code, msg, headers, newurl):
+            validate_url(newurl)
+            return super().redirect_request(request, fp, code, msg, headers, newurl)
+    req = urllib.request.Request(url, headers={'User-Agent': 'GTA6LiveRadio/2.0'})
+    with urllib.request.build_opener(SafeRedirect()).open(req, timeout=6) as response:
+        data = response.read(2 * 1024 * 1024 + 1)
+    if len(data) > 2 * 1024 * 1024:
+        raise ValueError('Favicon exceeds 2 MB.')
+    return data
 
 
 class BridgeHandler(BaseHTTPRequestHandler):
@@ -1238,6 +1319,8 @@ class BridgeHandler(BaseHTTPRequestHandler):
             return
 
         p = parsed.path
+        if p in ('/ps5/pcm', '/ps5/meta', '/api/radio/stations'):
+            PREWARMER.touch_activity()
         if p == "/ps5/stations_ver":
             data = SLOTS.snapshot()
             default = data["settings"]["default_car_station"]
@@ -1280,19 +1363,19 @@ class BridgeHandler(BaseHTTPRequestHandler):
             self.end_headers()
             if station_id != "spotify":
                 try:
-                    FM.stream(station_id, self.wfile.write, generation)
+                    for chunk in PREWARMER.read_stream(station_id, lambda: FM.is_current(generation)):
+                        FM.states[station_id]['beat'].feed_10ms(chunk)
+                        self.wfile.write(chunk)
                 except (BrokenPipeError, ConnectionResetError, OSError):
                     pass
                 finally:
+                    FM.end_stream(station_id)
                     log(f"PS5 FM PCM stream disconnected: {station_id}")
                 return
             q = AUDIO.subscribe()
             normalizer = None
             if PcmNormalizer and SLOTS.snapshot()["settings"].get("normalize_enabled"):
-                try:
-                    normalizer = PcmNormalizer(target_db=SLOTS.snapshot()["settings"].get("normalize_target_db", -14.0))
-                except TypeError:
-                    normalizer = PcmNormalizer()
+                normalizer = PcmNormalizer(target_db=normalization_target())
             silence = b"\x00" * 1920
             try:
                 while FM.is_current(generation):
@@ -1440,6 +1523,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
                 "uptime_s": round(time.monotonic() - BRIDGE_START_TIME, 1),
                 "spotify_mode": "zero_api" if zero_api_mode() else "web_api",
                 "normalize_enabled": config["settings"].get("normalize_enabled", False),
+                "prewarm": PREWARMER.status(),
                 "active_station": FM.selected,
                 "config_version": config["version"],
                 "slots": HEALTH_MONITOR.snapshot(config["slots"])["slots"],
@@ -1485,6 +1569,16 @@ class BridgeHandler(BaseHTTPRequestHandler):
                     "icon_url": f"/api/radio/logo/{station['id']}.png",
                 })
             self._send_json(items)
+            return
+
+        if p == "/api/radio/search":
+            try:
+                self._send_json(radio_search((qs.get('q') or [''])[0],
+                                             (qs.get('country') or [''])[0],
+                                             (qs.get('tag') or [''])[0],
+                                             (qs.get('limit') or ['25'])[0]))
+            except (ValueError, OSError) as exc:
+                self._send_json({'ok': False, 'error': str(exc)}, 400)
             return
 
         if p.startswith("/api/radio/logo/") and p.endswith(".png"):
@@ -1534,15 +1628,23 @@ class BridgeHandler(BaseHTTPRequestHandler):
         try:
             if parsed.path == "/api/radio/settings":
                 settings, version = SLOTS.update_settings(self._read_json_body())
+                PREWARMER.target_db = normalization_target()
+                PREWARMER.stop_all()
                 self._send_json({"settings": settings, "version": version})
                 return
             if parsed.path.startswith("/api/radio/slots/"):
                 number = parsed.path.rsplit("/", 1)[-1]
-                slot, version = SLOTS.update_slot(number, self._read_json_body())
+                body = self._read_json_body()
+                favicon_url = body.pop('favicon_url', None)
+                if favicon_url is not None:
+                    image_bytes = fetch_favicon(favicon_url)
+                slot, version = SLOTS.update_slot(number, body)
+                if favicon_url is not None:
+                    version = SLOTS.process_logo(number, image_bytes)
                 sync_stations()
                 self._send_json({"slot": slot, "version": version})
                 return
-        except ValueError as e:
+        except (ValueError, OSError, urllib.error.URLError) as e:
             self._send_json({"error": str(e)}, 400)
             return
         self._send_json({"error": "not_found"}, 404)
