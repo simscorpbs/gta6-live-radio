@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "stations": [
+    {
+      "id": "radiox_uk",
+      "name": "Radio X UK",
+      "freq": "104.9 FM",
+      "genre": "Rock & Indie",
+      "country": "UK",
+      "stream_url": "http://media-the.musicradio.com/RadioXUK",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Indie",
+        "Alt-Rock"
+      ]
+    },
+    {
+      "id": "radiox_90s",
+      "name": "Radio X 90s",
+      "freq": "DAB",
+      "genre": "Rock & Indie",
+      "country": "UK",
+      "stream_url": "http://media-ice.musicradio.com/RadioX90sMP3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "90s Indie",
+        "Britpop"
+      ]
+    },
+    {
+      "id": "triple_j",
+      "name": "Triple J",
+      "freq": "105.7 FM",
+      "genre": "Rock & Indie",
+      "country": "AU",
+      "stream_url": "http://abc.streamguys1.com/live/triplejnsw/icecast.audio",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Modern Indie",
+        "Alt"
+      ]
+    },
+    {
+      "id": "indie88",
+      "name": "Indie88",
+      "freq": "88.1 FM",
+      "genre": "Rock & Indie",
+      "country": "CA",
+      "stream_url": "https://localradio.streamb.live/SB00348",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Indie",
+        "Alt-Pop"
+      ]
+    },
+    {
+      "id": "kexp_seattle",
+      "name": "KEXP 90.3",
+      "freq": "90.3 FM",
+      "genre": "Rock & Indie",
+      "country": "US",
+      "stream_url": "https://kexp.streamguys1.com/kexp160.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Indie",
+        "Eclectic Alt"
+      ]
+    },
+    {
+      "id": "fluxfm_de",
+      "name": "FluxFM Berlin",
+      "freq": "100.6 FM",
+      "genre": "Rock & Indie",
+      "country": "DE",
+      "stream_url": "http://streams.fluxfm.de/live/mp3-320/audio/",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Indie",
+        "Alternative"
+      ]
+    },
+    {
+      "id": "mundolivre_br",
+      "name": "Mundo Livre FM",
+      "freq": "102.5 FM",
+      "genre": "Rock & Indie",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/MUNDOLIVRE_MGAAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Indie",
+        "Rock BR"
+      ]
+    },
+    {
+      "id": "atlantida_br",
+      "name": "Atlântida FM",
+      "freq": "100.9 FM",
+      "genre": "Rock & Indie",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_FLO.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Pop",
+        "Rock",
+        "Indie"
+      ]
+    },
+    {
+      "id": "nightride_chillsynth",
+      "name": "Nightride Chillsynth",
+      "freq": "320K",
+      "genre": "Synthwave & Vaporwave",
+      "country": "INTL",
+      "stream_url": "https://stream.nightride.fm/chillsynth.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Blade Runner",
+        "Chillsynth"
+      ]
+    },
+    {
+      "id": "nightride_main",
+      "name": "Nightride FM",
+      "freq": "320K",
+      "genre": "Synthwave & Vaporwave",
+      "country": "INTL",
+      "stream_url": "https://stream.nightride.fm/nightride.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Synthwave",
+        "Outrun"
+      ]
+    },
+    {
+      "id": "nightride_datawave",
+      "name": "Nightride Datawave",
+      "freq": "320K",
+      "genre": "Synthwave & Vaporwave",
+      "country": "INTL",
+      "stream_url": "https://stream.nightride.fm/datawave.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Retrowave",
+        "Analog"
+      ]
+    },
+    {
+      "id": "nightride_darksynth",
+      "name": "Nightride Darksynth",
+      "freq": "320K",
+      "genre": "Synthwave & Vaporwave",
+      "country": "INTL",
+      "stream_url": "https://stream.nightride.fm/darksynth.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Cyberpunk",
+        "Darksynth"
+      ]
+    },
+    {
+      "id": "nightwave_plaza",
+      "name": "Nightwave Plaza",
+      "freq": "WEB",
+      "genre": "Synthwave & Vaporwave",
+      "country": "INTL",
+      "stream_url": "https://radio.plaza.one/mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Vaporwave",
+        "Future Funk"
+      ]
+    },
+    {
+      "id": "ibiza1_afrohouse",
+      "name": "Ibiza 1 Afrohouse",
+      "freq": "IBZ",
+      "genre": "Eletrônica & House",
+      "country": "ES",
+      "stream_url": "https://stream.rcs.revma.com/tvnwxb275ecwv",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Afro",
+        "Melodic House"
+      ]
+    },
+    {
+      "id": "1fm_deephouse",
+      "name": "1.FM Deep House",
+      "freq": "256K",
+      "genre": "Eletrônica & House",
+      "country": "CH",
+      "stream_url": "http://strm112.1.fm/deephouse_mobile_mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Deep",
+        "Melodic House"
+      ]
+    },
+    {
+      "id": "ibiza_sonica_club",
+      "name": "Ibiza Sonica Club",
+      "freq": "95.2 FM",
+      "genre": "Eletrônica & House",
+      "country": "ES",
+      "stream_url": "https://ibizasonica.streaming-pro.com:8011/sonicaclub",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Club",
+        "Tech",
+        "House"
+      ]
+    },
+    {
+      "id": "sunshine_afrohouse",
+      "name": "Sunshine Live Afro House",
+      "freq": "DAB",
+      "genre": "Eletrônica & House",
+      "country": "DE",
+      "stream_url": "https://sunsl.streamabc.net/sunsl-sslafrohouse-aacplus-64-6818223",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Afro House",
+        "Melodic"
+      ]
+    },
+    {
+      "id": "energia97_br",
+      "name": "Energia 97 FM",
+      "freq": "97.7 FM",
+      "genre": "Eletrônica & House",
+      "country": "BR",
+      "stream_url": "https://26683.live.streamtheworld.com/ENERGIA_97_FM.mp3?dist=site",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Dance",
+        "Eletrônica BR"
+      ]
+    },
+    {
+      "id": "hunter_tropical",
+      "name": "Hunter.FM Tropical",
+      "freq": "WEB",
+      "genre": "Eletrônica & House",
+      "country": "BR",
+      "stream_url": "https://live.hunter.fm/tropical_high",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Tropical",
+        "Deep House"
+      ]
+    },
+    {
+      "id": "radiorock89_br",
+      "name": "89 FM A Rádio Rock",
+      "freq": "89.1 FM",
+      "genre": "Rock & Indie",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Rock",
+        "Alt"
+      ]
+    },
+    {
+      "id": "kissfm_sp",
+      "name": "Kiss FM 92.5",
+      "freq": "92.5 FM",
+      "genre": "Rock & Indie",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFM_ADP.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Classic",
+        "Hard Rock"
+      ]
+    },
+    {
+      "id": "radiocidade_rj",
+      "name": "Rádio Cidade RJ",
+      "freq": "102.9 FM",
+      "genre": "Rock & Indie",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOCIDADEAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Rock BR",
+        "Internacional"
+      ]
+    },
+    {
+      "id": "bestofrock_alt",
+      "name": "Best Of Rock.FM Alt",
+      "freq": "256K",
+      "genre": "Rock & Indie",
+      "country": "DE",
+      "stream_url": "https://bestofrockfm.stream.vip/altrock/mp3-256/bestofrock.fm/",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Alternative Rock"
+      ]
+    },
+    {
+      "id": "lideranca_ce",
+      "name": "Liderança FM 89.9",
+      "freq": "89.9 FM",
+      "genre": "Forró & Sertanejo",
+      "country": "BR",
+      "stream_url": "https://webradio.amsolution.com.br/radio/8320/lideranca",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Forró",
+        "Hits CE"
+      ]
+    },
+    {
+      "id": "piseiro_fm",
+      "name": "Piseiro FM",
+      "freq": "WEB",
+      "genre": "Forró & Sertanejo",
+      "country": "BR",
+      "stream_url": "https://stm23.xcast.com.br/hls/11472/live.m3u8",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Piseiro",
+        "Vaquejada"
+      ]
+    },
+    {
+      "id": "capital_fm_uk",
+      "name": "Capital FM London",
+      "freq": "95.8 FM",
+      "genre": "Brasil Pop & Hits",
+      "country": "UK",
+      "stream_url": "https://media-ssl.musicradio.com/CapitalMP3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Top 40",
+        "Pop Hits"
+      ]
+    },
+    {
+      "id": "mixfm_sp",
+      "name": "Mix FM",
+      "freq": "106.3 FM",
+      "genre": "Brasil Pop & Hits",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Pop",
+        "Jovem BR"
+      ]
+    },
+    {
+      "id": "metropolitana_sp",
+      "name": "Metropolitana FM",
+      "freq": "98.5 FM",
+      "genre": "Brasil Pop & Hits",
+      "country": "BR",
+      "stream_url": "https://ice.fabricahost.com.br/metropolitana985sp",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Pop",
+        "Hits",
+        "Funk"
+      ]
+    },
+    {
+      "id": "beatsfm_trap",
+      "name": "Beats FM Rap & Trap",
+      "freq": "320K",
+      "genre": "Trap & Hip-Hop",
+      "country": "BR",
+      "stream_url": "https://stm30.xcast.com.br:11964/stream",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Rap",
+        "Trap Nacional"
+      ]
+    },
+    {
+      "id": "capital_xtra_uk",
+      "name": "Capital XTRA UK",
+      "freq": "96.9 FM",
+      "genre": "Trap & Hip-Hop",
+      "country": "UK",
+      "stream_url": "https://media-ssl.musicradio.com/CapitalXTRANationalMP3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Hip-Hop",
+        "Trap",
+        "R&B"
+      ]
+    },
+    {
+      "id": "bbc_1xtra",
+      "name": "BBC Radio 1Xtra",
+      "freq": "DAB",
+      "genre": "Trap & Hip-Hop",
+      "country": "UK",
+      "stream_url": "http://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio%3d128000.norewind.m3u8",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Hip-Hop",
+        "Trap",
+        "UK Rap"
+      ]
+    },
+    {
+      "id": "traphouse_us",
+      "name": "Trap House Radio",
+      "freq": "192K",
+      "genre": "Trap & Hip-Hop",
+      "country": "US",
+      "stream_url": "https://myhoststream.com/listen/trap_house_radio/radio.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Trap 24",
+        "7"
+      ]
+    },
+    {
+      "id": "alphafm_sp",
+      "name": "Alpha FM",
+      "freq": "101.7 FM",
+      "genre": "Brasil Pop & Hits",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALPHAFMAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Adult Contemporary"
+      ]
+    },
+    {
+      "id": "antena1_sp",
+      "name": "Antena 1",
+      "freq": "94.7 FM",
+      "genre": "Brasil Pop & Hits",
+      "country": "BR",
+      "stream_url": "https://antenaone.crossradio.com.br/stream/1;",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Flashback",
+        "Soft Pop"
+      ]
+    },
+    {
+      "id": "bandfm_sp",
+      "name": "Band FM",
+      "freq": "96.1 FM",
+      "genre": "Forró & Sertanejo",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_SPAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Sertanejo",
+        "Pagode"
+      ]
+    },
+    {
+      "id": "fmodia_rj",
+      "name": "FM O Dia",
+      "freq": "100.5 FM",
+      "genre": "Brasil Pop & Hits",
+      "country": "BR",
+      "stream_url": "https://streaming.livespanel.com:20000/live",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Pagode",
+        "Funk",
+        "Hits"
+      ]
+    },
+    {
+      "id": "cbn_sp",
+      "name": "CBN São Paulo",
+      "freq": "90.5 FM",
+      "genre": "Notícias & Talk",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Notícias",
+        "Jornalismo"
+      ]
+    },
+    {
+      "id": "bandnews_sp",
+      "name": "BandNews FM São Paulo",
+      "freq": "96.9 FM",
+      "genre": "Notícias & Talk",
+      "country": "BR",
+      "stream_url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC.aac",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Notícias",
+        "Jornalismo"
+      ]
+    },
+    {
+      "id": "bbc_world",
+      "name": "BBC World Service",
+      "freq": "WEB",
+      "genre": "Notícias & Talk",
+      "country": "UK",
+      "stream_url": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Notícias",
+        "Talk"
+      ]
+    },
+    {
+      "id": "npr_news",
+      "name": "NPR News",
+      "freq": "WEB",
+      "genre": "Notícias & Talk",
+      "country": "US",
+      "stream_url": "https://npr-ice.streamguys1.com/live.mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Notícias",
+        "Talk"
+      ]
+    },
+    {
+      "id": "paradise_mellow",
+      "name": "Radio Paradise Mellow",
+      "freq": "WEB",
+      "genre": "Lo-Fi & Chill",
+      "country": "US",
+      "stream_url": "https://stream.radioparadise.com/mellow-128",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Chill",
+        "Mellow"
+      ]
+    },
+    {
+      "id": "1fm_chillout",
+      "name": "1.FM Chillout Lounge",
+      "freq": "WEB",
+      "genre": "Lo-Fi & Chill",
+      "country": "CH",
+      "stream_url": "http://strm112.1.fm/chilloutlounge_mobile_mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Chillout",
+        "Lounge"
+      ]
+    },
+    {
+      "id": "1fm_ambient",
+      "name": "1.FM Ambient Psy",
+      "freq": "WEB",
+      "genre": "Lo-Fi & Chill",
+      "country": "CH",
+      "stream_url": "http://strm112.1.fm/ambientpsy_mobile_mp3",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Ambient",
+        "Psy"
+      ]
+    },
+    {
+      "id": "radio_swiss_jazz",
+      "name": "Radio Swiss Jazz",
+      "freq": "WEB",
+      "genre": "Lo-Fi & Chill",
+      "country": "CH",
+      "stream_url": "https://stream.srg-ssr.ch/m/rsj/mp3_128",
+      "fallback_url": "",
+      "logo_url": "",
+      "tags": [
+        "Jazz",
+        "Chill"
+      ]
+    }
+  ]
+}

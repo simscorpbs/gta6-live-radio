@@ -49,6 +49,30 @@ BC7_ICON_BIN = Path("/opt/gta6-spotify-radio/bc7_icon")
 ON_EVENT_SH = Path("/opt/gta6-spotify-radio/on_event.sh")
 BRIDGE_START_TIME = time.monotonic()
 COVER_CACHE = LruBytesCache()
+CURATED_CATALOG_PATH = Path(__file__).resolve().parent / "curated_catalog.json"
+_CATALOG_LOCK = threading.Lock()
+_CATALOG_CACHE = {"mtime_ns": None, "stations": ()}
+
+
+def radio_catalog(genre="", country="", q=""):
+    """Return the curated stations, reloading only when the catalog changes."""
+    with _CATALOG_LOCK:
+        mtime_ns = CURATED_CATALOG_PATH.stat().st_mtime_ns
+        if mtime_ns != _CATALOG_CACHE["mtime_ns"]:
+            data = json.loads(CURATED_CATALOG_PATH.read_text(encoding="utf-8"))
+            stations = data["stations"]
+            if not isinstance(stations, list):
+                raise ValueError("Catalog stations must be a list")
+            _CATALOG_CACHE.update(mtime_ns=mtime_ns, stations=tuple(stations))
+        all_stations = _CATALOG_CACHE["stations"]
+    genres = list(dict.fromkeys(station["genre"] for station in all_stations))
+    genre, country, q = genre.strip().casefold(), country.strip().casefold(), q.strip().casefold()
+    stations = [station for station in all_stations
+                if (not genre or station["genre"].casefold() == genre)
+                and (not country or station["country"].casefold() == country)
+                and (not q or q in " ".join([station["name"], station["freq"],
+                                             station["genre"], *station["tags"]]).casefold())]
+    return {"ok": True, "genres": genres, "count": len(stations), "stations": stations}
 
 SCOPES = " ".join([
     "streaming",
@@ -1537,6 +1561,15 @@ class BridgeHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "schema_version": cat.get("schema_version", 1), "presets": cat.get("presets", [])})
             except Exception as exc:
                 self._send_json({"ok": False, "presets": [], "error": str(exc)}, 500)
+            return
+
+        if p == "/api/radio/catalog":
+            try:
+                self._send_json(radio_catalog((qs.get("genre") or [""])[0],
+                                              (qs.get("country") or [""])[0],
+                                              (qs.get("q") or [""])[0]))
+            except (OSError, ValueError, KeyError) as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
         if p == "/api/radio/config":

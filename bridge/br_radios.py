@@ -6,6 +6,7 @@ import subprocess
 import threading
 import time
 import urllib.request
+import urllib.parse
 import weakref
 from pathlib import Path
 from audio_norm import PcmNormalizer
@@ -26,6 +27,21 @@ BY_ID = {station["id"]: station for station in STATIONS}
 _REGISTRY_LOCK = threading.RLock()
 _INSTANCES = weakref.WeakSet()
 FM_AUDIO_FILTER = "dynaudnorm=f=200:g=15:p=0.52:m=12.0:s=10.0,volume=-1.5dB,alimiter=limit=0.86:attack=5:release=50"
+
+
+def _is_hls(url):
+    path = urllib.parse.urlsplit(url).path.lower()
+    return path.endswith('.m3u8') or '/hls/' in path
+
+
+def _input_options(url, icy_metadata=False):
+    options = ["-reconnect", "1", "-reconnect_streamed", "1",
+               "-reconnect_delay_max", "5", "-rw_timeout", "8000000"]
+    if _is_hls(url):
+        options += ["-protocol_whitelist", "file,http,https,tcp,tls,crypto"]
+    elif icy_metadata:
+        options += ["-headers", "Icy-MetaData: 1\r\n"]
+    return options
 
 
 def get_station(station_id):
@@ -144,6 +160,8 @@ class FMState:
         if station is None:
             return
         for url in station["stream_urls"]:
+            if _is_hls(url):
+                continue  # HLS segments do not carry Icecast ICY metadata.
             if stop is not None and stop.is_set():
                 return
             try:
@@ -201,7 +219,7 @@ class FMState:
                 for url in station["stream_urls"]:
                     if not self.is_current(generation):
                         return
-                    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "info", "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "5", "-rw_timeout", "8000000", "-headers", "Icy-MetaData: 1\r\n", "-fflags", "nobuffer", "-flags", "low_delay", "-analyzeduration", "400000", "-probesize", "65536", "-i", url, "-vn", "-af", FM_AUDIO_FILTER, "-ac", "2", "-ar", "48000", "-acodec", "pcm_s16le", "-f", "s16le", "pipe:1"]
+                    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "info", *_input_options(url, icy_metadata=True), "-fflags", "nobuffer", "-flags", "low_delay", "-analyzeduration", "400000", "-probesize", "65536", "-i", url, "-vn", "-af", FM_AUDIO_FILTER, "-ac", "2", "-ar", "48000", "-acodec", "pcm_s16le", "-f", "s16le", "pipe:1"]
                     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
                     with self.lock:
                         self.active_proc = proc
@@ -266,8 +284,7 @@ IDLE_TIMEOUT_SEC = 1200
 
 
 def _decode_command(url):
-    return ["ffmpeg", "-hide_banner", "-loglevel", "error", "-reconnect", "1",
-            "-reconnect_streamed", "1", "-reconnect_delay_max", "5", "-rw_timeout", "8000000",
+    return ["ffmpeg", "-hide_banner", "-loglevel", "error", *_input_options(url),
             "-fflags", "nobuffer", "-flags", "low_delay", "-i", url, "-vn",
             "-af", FM_AUDIO_FILTER, "-ac", "2", "-ar", "48000", "-acodec", "pcm_s16le",
             "-f", "s16le", "pipe:1"]
